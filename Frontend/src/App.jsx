@@ -52,13 +52,17 @@ function NotFound() {
 }
 
 
-// All application routes and the global music player
+// Application routes and global music player
 function AppContent() {
   const {
     currentSong,
     nextSong,
     previousSong,
     hasMultipleSongs,
+
+    toggleSavedSong,
+    isSongSaved,
+    recordPlayedSong,
   } = useMusicPlayer();
 
   return (
@@ -81,17 +85,36 @@ function AppContent() {
         </Routes>
       </div>
 
+      {/* GLOBAL AUDIO PLAYER */}
       <AudioPlayer
         song={currentSong}
-        onPrevious={hasMultipleSongs ? previousSong : undefined}
-        onNext={hasMultipleSongs ? nextSong : undefined}
+
+        onPrevious={
+          hasMultipleSongs ? previousSong : undefined
+        }
+
+        onNext={
+          hasMultipleSongs ? nextSong : undefined
+        }
+
+        isSaved={
+          currentSong ? isSongSaved(currentSong) : false
+        }
+
+        onToggleSave={
+          currentSong
+            ? () => toggleSavedSong(currentSong)
+            : undefined
+        }
+
+        onPlaybackStart={recordPlayedSong}
       />
     </>
   );
 }
 
 
-// Provider must wrap AppContent
+// Music provider wraps the complete application
 function App() {
   return (
     <MusicPlayerProvider>

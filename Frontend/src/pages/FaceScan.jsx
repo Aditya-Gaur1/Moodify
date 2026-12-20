@@ -18,6 +18,7 @@ import human from "../lib/human";
 import { recommendMusic } from "../utils/recommendMusic";
 import { useMusicPlayer } from "../context/MusicPlayerContext";
 
+
 const emotionDetails = {
   happy: { label: "Happy", emoji: "😊" },
   sad: { label: "Sad", emoji: "😢" },

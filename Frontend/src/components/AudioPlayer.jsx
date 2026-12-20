@@ -17,6 +17,7 @@ function AudioPlayer({
   onNext,
   isSaved = false,
   onToggleSave,
+  onPlaybackStart,
 }) {
   const audioRef = useRef(null);
 
@@ -107,7 +108,10 @@ function AudioPlayer({
         onLoadedMetadata={(event) =>
           setDuration(event.currentTarget.duration)
         }
-        onPlay={() => setIsPlaying(true)}
+        onPlay={() => {
+          setIsPlaying(true);
+          onPlaybackStart?.(song);
+        }}
         onPause={() => setIsPlaying(false)}
         onEnded={() => {
           setIsPlaying(false);
